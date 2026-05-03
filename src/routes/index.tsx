@@ -23,18 +23,18 @@ function Welcome() {
 
   return (
     <main className="min-h-screen flex items-center justify-center px-4 py-10">
-      <div className="paper-card wiggle max-w-2xl w-full p-10 md:p-14 text-center relative">
-        <div className="absolute -top-6 -left-6 text-5xl floaty sticker">🌸</div>
-        <div className="absolute -top-4 -right-8 text-5xl sticker" style={{ transform: "rotate(15deg)" }}>🎀</div>
-        <div className="absolute -bottom-6 -left-4 text-4xl floaty sticker">🍓</div>
+      <div className="paper-card max-w-2xl w-full p-10 md:p-14 text-center relative">
+        <div className="absolute -top-6 -left-6 text-5xl floaty sticker pointer-events-none">🌸</div>
+        <div className="absolute -top-4 -right-8 text-5xl sticker pointer-events-none" style={{ transform: "rotate(15deg)" }}>🎀</div>
+        <div className="absolute -bottom-6 -left-4 text-4xl floaty sticker pointer-events-none">🍓</div>
 
-        <p className="font-script text-3xl text-[var(--burgundy)]/70">psst… shanya</p>
+        <p className="font-script text-3xl text-[var(--burgundy)]/70">psst… meri behna</p>
         <h1 className="font-script text-6xl md:text-7xl text-[var(--burgundy)] mt-2 leading-none">
           hi tillu baba 🎀
         </h1>
         <p className="font-serif italic mt-6 text-lg md:text-xl text-foreground/80">
-          i made a whole silly website instead of just texting you 🤭<br />
-          ready for your masti hour?
+          oye behen, tere liye ek pura silly website bana diya 🤭<br />
+          ready for your masti hour, shanya?
         </p>
 
         <div className="mt-10 flex items-center justify-center gap-6 relative h-20">
@@ -55,7 +55,7 @@ function Welcome() {
         </div>
 
         <p className="mt-8 font-script text-xl text-[var(--burgundy)]/60">
-          (the no button is shy, just click yes 😌)
+          (no button bhag raha hai, yes daba behna 😌)
         </p>
       </div>
     </main>

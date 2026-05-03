@@ -67,7 +67,7 @@ function Scratch() {
     const data = ctx.getImageData(0, 0, c.width, c.height).data;
     let cleared = 0;
     for (let i = 3; i < data.length; i += 40) if (data[i] === 0) cleared++;
-    if (cleared / (data.length / 40) > 0.45 && !revealed) {
+    if (cleared / (data.length / 40) > 0.35 && !revealed) {
       setRevealed(true);
       markDone("scratch");
     }
@@ -76,24 +76,25 @@ function Scratch() {
   return (
     <main className="min-h-screen px-4 py-12 flex flex-col items-center">
       <h1 className="font-script text-5xl text-[var(--burgundy)] text-center">scratch & reveal 🪙</h1>
-      <p className="font-serif italic text-foreground/70 mt-2 text-center">our iconic moment is hiding under there</p>
+      <p className="font-serif italic text-foreground/70 mt-2 text-center">behna, ek yaad chhupi hai yahan 👇</p>
 
       <div className="paper-card mt-8 p-4 max-w-md w-full" style={{ transform: "rotate(-1.5deg)" }}>
-        <div className="relative w-full" style={{ aspectRatio: "1 / 1" }}>
-          <img src={usImg} alt="shanya & me being silly" className="absolute inset-0 w-full h-full object-cover rounded" />
+        <div className="relative w-full overflow-hidden rounded" style={{ aspectRatio: "1 / 1" }}>
+          <img src={usImg} alt="shanya & me being silly" className="absolute inset-0 w-full h-full object-cover" />
           <canvas
             ref={canvasRef}
             width={500}
             height={500}
-            className="absolute inset-0 w-full h-full rounded touch-none cursor-grab"
+            className="absolute inset-0 w-full h-full touch-none cursor-grab"
             onPointerDown={(e) => { drawing.current = true; (e.target as Element).setPointerCapture(e.pointerId); scratch(e); }}
             onPointerUp={() => { drawing.current = false; }}
+            onPointerCancel={() => { drawing.current = false; }}
             onPointerMove={scratch}
-            style={{ display: revealed ? "none" : "block" }}
+            style={{ display: revealed ? "none" : "block", zIndex: 2 }}
           />
         </div>
         <p className="font-script text-2xl text-[var(--burgundy)] text-center mt-4">
-          us being iconic 💅 love you tillu baba
+          {revealed ? "aww my favourite behen 💖" : "rgad rgad ke scratch kar tillu 💅"}
         </p>
       </div>
 

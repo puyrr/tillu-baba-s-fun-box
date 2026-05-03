@@ -67,24 +67,31 @@ function Match() {
   return (
     <main className="min-h-screen px-4 py-12 flex flex-col items-center">
       <h1 className="font-script text-5xl text-[var(--burgundy)] text-center">match the cuties 🐱</h1>
-      <p className="font-serif italic text-foreground/70 mt-2">moves: {moves}</p>
+      <p className="font-serif italic text-foreground/70 mt-2">behna, jodi milao — moves: {moves}</p>
 
       <div className="grid grid-cols-4 gap-3 md:gap-4 mt-8 max-w-md w-full">
-        {cards.map((c, i) => (
-          <button
-            key={c.id}
-            onClick={() => flip(i)}
-            className="aspect-square paper-card text-4xl md:text-5xl flex items-center justify-center transition-transform"
-            style={{ transform: c.flipped || c.matched ? "rotateY(0deg)" : "rotateY(180deg)" }}
-          >
-            {c.flipped || c.matched ? c.sym : "🎀"}
-          </button>
-        ))}
+        {cards.map((c, i) => {
+          const shown = c.flipped || c.matched;
+          return (
+            <button
+              key={c.id}
+              onClick={() => flip(i)}
+              disabled={shown || pick.length === 2}
+              className="aspect-square paper-card text-4xl md:text-5xl flex items-center justify-center transition-all"
+              style={{
+                background: shown ? "#fff8f4" : "#f4a7c0",
+                opacity: c.matched ? 0.6 : 1,
+              }}
+            >
+              {shown ? c.sym : "🎀"}
+            </button>
+          );
+        })}
       </div>
 
       {won && (
         <div className="paper-card mt-8 px-8 py-5 text-center" style={{ transform: "rotate(-1.5deg)" }}>
-          <p className="font-script text-3xl text-[var(--burgundy)]">tillu baba you're too smart 🧠✨</p>
+          <p className="font-script text-3xl text-[var(--burgundy)]">tillu behna, dimaag tez hai tera 🧠✨</p>
         </div>
       )}
 
