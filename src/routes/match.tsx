@@ -67,7 +67,7 @@ function Match() {
   return (
     <main className="min-h-screen px-4 py-12 flex flex-col items-center">
       <h1 className="font-script text-5xl text-[var(--burgundy)] text-center">match the cuties 🐱</h1>
-      <p className="font-serif italic text-foreground/70 mt-2">moves: {moves}</p>
+      <p className="font-serif italic text-foreground/70 mt-2">behna, jodi milao — moves: {moves}</p>
 
       <div className="grid grid-cols-4 gap-3 md:gap-4 mt-8 max-w-md w-full">
         {cards.map((c, i) => (
@@ -84,7 +84,7 @@ function Match() {
 
       {won && (
         <div className="paper-card mt-8 px-8 py-5 text-center" style={{ transform: "rotate(-1.5deg)" }}>
-          <p className="font-script text-3xl text-[var(--burgundy)]">tillu baba you're too smart 🧠✨</p>
+          <p className="font-script text-3xl text-[var(--burgundy)]">tillu behna, dimaag tez hai tera 🧠✨</p>
         </div>
       )}
 

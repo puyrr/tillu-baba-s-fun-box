@@ -13,16 +13,16 @@ export const Route = createFileRoute("/spin")({
 });
 
 const MSGS = [
-  "you're my favourite drama queen 👑",
-  "tillu baba = certified pagal 🤪",
-  "best sister in the multiverse 🌌",
-  "okay fine, you're slightly cool 😤",
-  "10/10 would annoy again 🫶",
-  "your hair > my hair 😩",
-  "smartest tillu i know 🧠",
+  "meri behna = drama queen 👑",
+  "tillu baba certified pagal 🤪",
+  "best behen in the multiverse 🌌",
+  "okay fine, thodi cool hai tu 😤",
+  "10/10 would tang karna again 🫶",
+  "tere baal > mere baal 😩",
+  "smartest tillu behna 🧠",
   "main character energy 🌟",
   "bestest masti partner 🍿",
-  "tu meri jaan hai (haan haan) 💖",
+  "tu meri jaan hai behna 💖",
 ];
 
 const COLORS = ["#f8c4d4", "#fde2b3", "#fcd5ce", "#f4a7c0", "#fff0d6", "#f9b7d0", "#f7cad0", "#fce1e4", "#f4a7c0", "#fde2b3"];
@@ -55,7 +55,7 @@ function Spin() {
   return (
     <main className="min-h-screen px-4 py-12 flex flex-col items-center">
       <h1 className="font-script text-5xl text-[var(--burgundy)]">wheel of masti 🎡</h1>
-      <p className="font-serif italic text-foreground/70 mt-2">spin for a tillu baba certified verdict</p>
+      <p className="font-serif italic text-foreground/70 mt-2">behna, ghuma ke dekh kya milta hai</p>
 
       <div className="relative mt-10" style={{ width: 320, height: 320 }}>
         <div
