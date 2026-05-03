@@ -1,26 +1,63 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { useState } from "react";
 
 export const Route = createFileRoute("/")({
-  component: Index,
+  head: () => ({
+    meta: [
+      { title: "hi tillu baba 🎀" },
+      { name: "description", content: "a silly little surprise made just for shanya" },
+    ],
+  }),
+  component: Welcome,
 });
 
-// IMPORTANT: Replace this placeholder. For sites with multiple pages (About, Services, Contact, etc.),
-// create separate route files (about.tsx, services.tsx, contact.tsx) — don't put all pages in this file.
-function PlaceholderIndex() {
-  return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
-  );
-}
+function Welcome() {
+  const navigate = useNavigate();
+  const [noStyle, setNoStyle] = useState({ x: 0, y: 0, scale: 1 });
 
-function Index() {
-  return <PlaceholderIndex />;
+  function dodge() {
+    const x = (Math.random() - 0.5) * 320;
+    const y = (Math.random() - 0.5) * 220;
+    setNoStyle({ x, y, scale: Math.max(0.5, noStyle.scale - 0.08) });
+  }
+
+  return (
+    <main className="min-h-screen flex items-center justify-center px-4 py-10">
+      <div className="paper-card wiggle max-w-2xl w-full p-10 md:p-14 text-center relative">
+        <div className="absolute -top-6 -left-6 text-5xl floaty sticker">🌸</div>
+        <div className="absolute -top-4 -right-8 text-5xl sticker" style={{ transform: "rotate(15deg)" }}>🎀</div>
+        <div className="absolute -bottom-6 -left-4 text-4xl floaty sticker">🍓</div>
+
+        <p className="font-script text-3xl text-[var(--burgundy)]/70">psst… shanya</p>
+        <h1 className="font-script text-6xl md:text-7xl text-[var(--burgundy)] mt-2 leading-none">
+          hi tillu baba 🎀
+        </h1>
+        <p className="font-serif italic mt-6 text-lg md:text-xl text-foreground/80">
+          i made a whole silly website instead of just texting you 🤭<br />
+          ready for your masti hour?
+        </p>
+
+        <div className="mt-10 flex items-center justify-center gap-6 relative h-20">
+          <button className="btn-cute" onClick={() => navigate({ to: "/hub" })}>
+            yes!! 💖
+          </button>
+          <button
+            className="btn-cute"
+            style={{
+              transform: `translate(${noStyle.x}px, ${noStyle.y}px) scale(${noStyle.scale})`,
+              transition: "transform 0.25s ease",
+            }}
+            onMouseEnter={dodge}
+            onClick={dodge}
+          >
+            nope 🙄
+          </button>
+        </div>
+
+        <p className="mt-8 font-script text-xl text-[var(--burgundy)]/60">
+          (the no button is shy, just click yes 😌)
+        </p>
+      </div>
+    </main>
+  );
 }
