@@ -70,16 +70,23 @@ function Match() {
       <p className="font-serif italic text-foreground/70 mt-2">behna, jodi milao — moves: {moves}</p>
 
       <div className="grid grid-cols-4 gap-3 md:gap-4 mt-8 max-w-md w-full">
-        {cards.map((c, i) => (
-          <button
-            key={c.id}
-            onClick={() => flip(i)}
-            className="aspect-square paper-card text-4xl md:text-5xl flex items-center justify-center transition-transform"
-            style={{ transform: c.flipped || c.matched ? "rotateY(0deg)" : "rotateY(180deg)" }}
-          >
-            {c.flipped || c.matched ? c.sym : "🎀"}
-          </button>
-        ))}
+        {cards.map((c, i) => {
+          const shown = c.flipped || c.matched;
+          return (
+            <button
+              key={c.id}
+              onClick={() => flip(i)}
+              disabled={shown || pick.length === 2}
+              className="aspect-square paper-card text-4xl md:text-5xl flex items-center justify-center transition-all"
+              style={{
+                background: shown ? "#fff8f4" : "#f4a7c0",
+                opacity: c.matched ? 0.6 : 1,
+              }}
+            >
+              {shown ? c.sym : "🎀"}
+            </button>
+          );
+        })}
       </div>
 
       {won && (
